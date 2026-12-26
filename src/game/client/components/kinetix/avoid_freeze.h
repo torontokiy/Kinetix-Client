@@ -21,19 +21,19 @@ class CAvoidFreeze : public CComponent
 public:
 	struct SBlatantSettings
 	{
-		int m_Mode = 0;
-		bool m_AvoidFreeze = true;
-		bool m_AvoidTeleport = false;
-		bool m_AvoidDeath = false;
-		bool m_Unfreeze = false;
-		int m_UnfreezeTicks = 26;
-		bool m_Nsif = true;
-		bool m_PlayerPrediction = true;
-		int m_AfkProtectionMs = 0;
-		int m_CheckTicks = 26;
-		int m_KickTicks = 26;
-		bool m_Aim = false;
-		int m_Angles = 5;
+ int m_Mode = 0;
+ bool m_AvoidFreeze = true;
+ bool m_AvoidTeleport = false;
+ bool m_AvoidDeath = false;
+ bool m_Unfreeze = false;
+ int m_UnfreezeTicks = 26;
+ bool m_Nsif = true;
+ bool m_PlayerPrediction = true;
+ int m_AfkProtectionMs = 0;
+ int m_CheckTicks = 26;
+ int m_KickTicks = 26;
+ bool m_Aim = false;
+ int m_Angles = 5;
 		int m_Fov = 90;
 		bool m_Silent = false;
 		bool m_AutoAim = false;
@@ -114,7 +114,7 @@ private:
 		std::atomic<bool> m_Claimed{false};
 	};
 
-	CNetObj_PlayerInput Action(const CNetObj_PlayerInput &Input, int Direction, int Hook) const;
+	CNetObj_PlayerInput Action(const CNetObj_PlayerInput &Input, int Direction) const;
 	static int ConstantLife(const CWorld &World, const CNetObj_PlayerInput &Input, int CheckTicks);
 	static int SequenceLife(const CWorld &World, const std::vector<CNetObj_PlayerInput> &vInputs);
 	SPlan Greedy(const CWorld &World, CNetObj_PlayerInput Input, int CheckTicks,
