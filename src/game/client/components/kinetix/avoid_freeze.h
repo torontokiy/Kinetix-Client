@@ -12,7 +12,7 @@
 #include <atomic>
 #include <future>
 #include <optional>
-#include <vector>
+#include <vector>h
 
 class IEngine;
 
@@ -114,7 +114,7 @@ private:
 		std::atomic<bool> m_Claimed{false};
 	};
 
-	CNetObj_PlayerInput Action(const CNetObj_PlayerInput &Input, int Direction, int Hook) const;
+	CNetObj_PlayerInput Action(const CNetObj_PlayerInput &Input, int Direction) const;
 	static int ConstantLife(const CWorld &World, const CNetObj_PlayerInput &Input, int CheckTicks);
 	static int SequenceLife(const CWorld &World, const std::vector<CNetObj_PlayerInput> &vInputs);
 	SPlan Greedy(const CWorld &World, CNetObj_PlayerInput Input, int CheckTicks,
