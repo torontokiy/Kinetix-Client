@@ -25,8 +25,8 @@ namespace
 	void AimAt(CNetObj_PlayerInput &Input, vec2 Point, vec2 Position)
 	{
 		const vec2 Aim = Point - Position;
-		Input.m_TargetX = (int)Aim.x;
-		Input.m_TargetY = (int)Aim.y;
+ Input.m_TargetX = (int)Aim.x;
+ Input.m_TargetY = (int)Aim.y;
 	}
 
 }
@@ -249,11 +249,11 @@ std::optional<vec2> CAvoidFreeze::CWorld::HookPoint(vec2 Aim) const
 	return std::nullopt;
 }
 
-CNetObj_PlayerInput CAvoidFreeze::Action(const CNetObj_PlayerInput &Input, int Direction, int Hook) const
+CNetObj_PlayerInput CAvoidFreeze::Action(const CNetObj_PlayerInput &Input, int Direction) const
 {
 	CNetObj_PlayerInput Result = Input;
 	Result.m_Direction = Direction;
-	Result.m_Hook = Hook;
+	
 	// The reference always releases the jump inside the search, so a held jump
 	// key cannot poison every simulated tick. The Jump toggle only decides
 	// whether the released jump is also written to the output.
@@ -297,7 +297,7 @@ CAvoidFreeze::SPlan CAvoidFreeze::Greedy(const CWorld &World, CNetObj_PlayerInpu
 	if(!Copy.Valid())
 		return Result;
 	// The order is part of KRX's tie-breaking.
-	static constexpr int ACTIONS[][2] = {{0, 0}, {0, 1}, {1, 0}, {-1, 0}, {1, 1}, {-1, 1}};
+	static constexpr int ACTIONS[] = {0, 1, -1};
 	for(int Tick = 0, Remaining = CheckTicks; Tick <= CheckTicks; ++Tick, --Remaining)
 	{
 		if(Anchor && *Anchor != vec2(0.0f, 0.0f) && (TrackFromFirstTick || Tick > 0))
@@ -308,7 +308,7 @@ CAvoidFreeze::SPlan CAvoidFreeze::Greedy(const CWorld &World, CNetObj_PlayerInpu
 			CNetObj_PlayerInput BestInput{};
 			for(const auto &Next : ACTIONS)
 			{
-				const CNetObj_PlayerInput Candidate = Action(Input, Next[0], Next[1]);
+				const CNetObj_PlayerInput Candidate = Action(Input, Next);
 				const int Life = ConstantLife(Copy, Candidate, Remaining);
 				if(Life > BestLife)
 				{
@@ -449,7 +449,7 @@ std::vector<std::vector<CNetObj_PlayerInput>> CAvoidFreeze::CandidateGroups(cons
 	{
 		std::vector<CNetObj_PlayerInput> vGroup;
 		for(const auto &Next : Group)
-			vGroup.push_back(Action(Input, Next[0], Next[1]));
+			vGroup.push_back(Action(Input, Next[0]));
 		if(!vGroup.empty())
 			vGroups.push_back(std::move(vGroup));
 	}
@@ -515,8 +515,8 @@ std::vector<CNetObj_PlayerInput> CAvoidFreeze::Candidates(const CWorld &World, c
 				break;
 		}
 	}
-	const auto vAim = AimCandidates(World, Input, MouseAim);
-	vResult.insert(vResult.end(), vAim.begin(), vAim.end());
+	
+	
 	return vResult;
 }
 
